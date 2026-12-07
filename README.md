@@ -32,7 +32,7 @@ A distributed multi-agent security system built with Java that monitors and enfo
 - Java 1.8 (SDK language level 8)
 - [Maven](https://maven.apache.org/) with `maven-assembly-plugin` for fat JAR packaging
 - [Java RMI](https://docs.oracle.com/javase/7/docs/technotes/guides/rmi/) for inter-agent communication
-- [jProcesses](https://github.com/profesorfalken/jProcesses) 1.6.5 for cross-platform process inspection
+- [jProcesses](https://github.com/profesorfalken/jProcesses) 1.7.0 for cross-platform process inspection
 - [JUnit](https://junit.org/junit4/) 4.13.2 for testing
 - [JaCoCo](https://www.eclemma.org/jacoco/) for code coverage
 

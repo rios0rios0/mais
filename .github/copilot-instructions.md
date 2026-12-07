@@ -11,7 +11,7 @@ Agents communicate via Java RMI using a SYN/ACK-inspired protocol, sharing proce
 - **Language**: Java 1.8 (SDK language level 8)
 - **Build tool**: Apache Maven 3.6+ with `maven-assembly-plugin` for fat JAR packaging
 - **RMI**: Java RMI on port 1099 for inter-agent communication
-- **Process management**: [jProcesses](https://github.com/profesorfalken/jProcesses) 1.6.5
+- **Process management**: [jProcesses](https://github.com/profesorfalken/jProcesses) 1.7.0
 - **Testing**: JUnit 4.13.2
 - **Coverage**: JaCoCo with Coveralls integration
 - **CI/CD**: GitHub Actions via a reusable workflow (`rios0rios0/pipelines/.github/workflows/maven-library.yaml@main`)
