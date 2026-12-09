@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-09
+
+### Changed
+
+- corrected the jProcesses version in `README.md` and `.github/copilot-instructions.md` from `1.6.5` to `1.7.0`, matching `pom.xml`
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.4.3] - 2026-11-18
 
 ### Changed
