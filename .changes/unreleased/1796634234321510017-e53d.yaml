@@ -1,3 +1,0 @@
-kind: 'Changed'
-body: 'corrected the jProcesses version in `README.md` and `.github/copilot-instructions.md` from `1.6.5` to `1.7.0`, matching `pom.xml`'
-time: '2026-12-07T09:03:54.321438279Z'
