@@ -89,8 +89,8 @@ them before the generic ones.
 
 ```bash
 mvn clean package                  # target/MAIS-<version>-jar-with-dependencies.jar
-mvn test
-mvn jacoco:report                  # target/site/jacoco/index.html
+mvn test                           # also writes target/site/jacoco/index.html
+mvn test -Dtest=MainTest           # a single test class
 java -jar target/MAIS-<version>-jar-with-dependencies.jar
 ```
 
@@ -132,9 +132,10 @@ See [Tests](https://github.com/rios0rios0/guide/wiki/Tests).
 - **BDD blocks are mandatory.** Every test body carries `// given` / `// when` / `// then`
   (`# given` / `# when` / `# then` in Python) delimiting preconditions, the action, and the
   assertions. A test without them is a finding.
-- **Descriptions follow the layer.** Commands: `"should call <listener> when …"`.
-  Controllers: `"should respond <HTTP_STATUS> when …"`. Services and repositories:
-  `"should … when …"`, with at least one success and one failure case per public method.
+- **Test names state behaviour and condition.** JUnit 4 has no display names, so the method
+  name carries the `should … when …` description (e.g.
+  `shouldStartWhitelistedProcessWhenMajorityRunsIt`), with at least one success and one
+  failure case per public method.
 - **Mock libraries are banned** — the category, not just the names: `testify/mock`,
   `golang/mock`, `mockery`, `go-sqlmock`, `httpmock`, `gock`, Mockito, EasyMock, PowerMock,
   `unittest.mock`, `pytest-mock`, `responses`, `requests-mock`, `jest.mock()` module mocking,
