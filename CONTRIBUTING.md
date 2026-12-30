@@ -18,15 +18,11 @@ development practices, refer to the **[Development Guide](https://github.com/rio
    ```bash
    mvn clean package
    ```
-4. Run tests with JaCoCo coverage:
+4. Run tests; JaCoCo writes the coverage report to `target/site/jacoco/index.html`:
    ```bash
    mvn test
    ```
-5. Generate the coverage report:
-   ```bash
-   mvn jacoco:report
-   ```
-   The report will be available at `target/site/jacoco/index.html`.
+5. Review the coverage report at `target/site/jacoco/index.html`.
 6. Run the agent:
    ```bash
    java -jar target/MAIS-<version>-jar-with-dependencies.jar

@@ -24,6 +24,7 @@ Agents communicate via Java RMI using a SYN/ACK-inspired protocol, sharing proce
 mais/
 ├── .changes/unreleased/          # chlog fragments (CHANGELOG.md is generated from them)
 ├── .github/
+│   ├── CODEOWNERS                # @rios0rios0 owns every path
 │   ├── copilot-instructions.md   # This file
 │   ├── skills/
 │   │   └── code-review/SKILL.md  # Repo-tailored pull-request review skill
@@ -68,8 +69,8 @@ All commands are run from the repository root.
 | Task | Command | Notes |
 |------|---------|-------|
 | Build fat JAR | `mvn clean package` | Output: `target/MAIS-<version>-jar-with-dependencies.jar` |
-| Run tests | `mvn test` | JaCoCo agent is activated automatically |
-| Generate coverage report | `mvn jacoco:report` | Report at `target/site/jacoco/index.html` |
+| Run tests | `mvn test` | Also writes the JaCoCo report to `target/site/jacoco/index.html` |
+| Run a single test class | `mvn test -Dtest=MainTest` | |
 | Run the agent | `java -jar target/MAIS-<version>-jar-with-dependencies.jar` | Requires Java 1.8+ |
 
 Build time is typically under 60 seconds on a standard machine. Tests run in under 30 seconds.
@@ -120,13 +121,13 @@ Required permissions: `security-events: write`, `contents: write`.
 2. Create a feature branch: `git checkout -b feat/my-change`
 3. Make changes and build: `mvn clean package`
 4. Run tests: `mvn test`
-5. Verify coverage: `mvn jacoco:report`
+5. Check coverage in `target/site/jacoco/index.html` (written by `mvn test`).
 6. Follow the commit conventions documented at [rios0rios0/guide/wiki](https://github.com/rios0rios0/guide/wiki).
 7. Open a pull request against `main`.
 
 ## Coding Conventions
 
-- Java 1.8 source and target compatibility — do **not** use Java 9+ language features (modules, `var`, etc.). Lambdas and streams are permitted.
+- Java 1.8 source and target compatibility — do **not** use Java 9+ language features (modules, `var`, etc.) or library APIs (`List.of`, `Optional.isEmpty`, etc.); `pom.xml` sets no `release`, so a newer JDK compiles the latter without complaint. Lambdas and streams are permitted.
 - Group ID: `com.rios0rios0`; keep all production classes under `src/main/java/com/rios0rios0/`.
 - Use the `Console` and `Colorize` utilities for all terminal output rather than `System.out.println`.
 - RMI remote interfaces must extend `java.rmi.Remote`; all remote methods must declare `throws RemoteException`.
@@ -146,8 +147,8 @@ Ensure the hosts are on the same `/24` subnet and that port 1099 is not blocked 
 ### Build fails with "source/target 1.8" errors
 Verify your JDK is 1.8 or later. The Maven compiler source/target is explicitly set to `1.8` in `pom.xml`.
 
-### Coverage report is empty
-Run `mvn test` before `mvn jacoco:report` — the JaCoCo agent must instrument the test run first.
+### Coverage report is missing
+`mvn test` generates it in the test phase; a build run with `-DskipTests` produces none.
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY
